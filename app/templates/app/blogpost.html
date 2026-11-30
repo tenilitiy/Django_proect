@@ -1,0 +1,47 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>{{ post_1.title }}</h2>
+<p><small class="text-muted">Опубликовано: {{ post_1.posted|date:"d.m.Y H:i" }}</small></p>
+<hr>
+{% if post_1.image and post_1.image.url != '/media/temp.jpg' %}
+<img src="{{ post_1.image.url }}" alt="Картинка статьи блога" class="img-responsive" style="margin-bottom: 20px;" />
+{% endif %}
+<p>{{ post_1.content|linebreaksbr }}</p>
+<br>
+<a href="{% url 'blog' %}" class="btn btn-default">&laquo; Назад к списку статей</a>
+
+<hr>
+
+<!-- Блок с комментариями -->
+<h3>Комментарии ({{ comments.count }})</h3>
+
+{% for comment in comments %}
+<div class="comment-block">
+    <p><strong>{{ comment.author }}</strong> <small class="text-muted">({{ comment.date|date:"d.m.Y H:i" }})</small></p>
+    <p>{{ comment.text|linebreaksbr }}</p>
+</div>
+{% empty %}
+<p>Комментариев пока нет. Будьте первым!</p>
+{% endfor %}
+
+<hr>
+
+<!-- Форма добавления комментария -->
+{% if user.is_authenticated %}
+<h3>Добавить комментарий</h3>
+<form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        {{ form.text }}
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить комментарий</button>
+</form>
+{% else %}
+<div class="alert alert-info">
+    <h4>Для добавления своего комментария, пожалуйста, <a href="{% url 'login' %}">авторизуйтесь</a>.</h4>
+</div>
+{% endif %}
+
+{% endblock %}

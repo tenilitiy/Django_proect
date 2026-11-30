@@ -1,0 +1,20 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>{{ title }}</h2>
+<br />
+
+{% for post in posts %}
+<hr />
+<div class="blog-post">
+    <h2>{{ post.title }}</h2>
+    <h4><small class="text-muted">Опубликовано: {{ post.posted|date:"d.m.Y H:i" }}</small></h4>
+    <p>{{ post.description }}</p>
+    <p>
+        <a href="{% url 'blogpost' parametr=post.id %}" class="btn btn-default">Читать далее &raquo;</a>
+    </p>
+</div>
+{% endfor %}
+
+{% endblock %}

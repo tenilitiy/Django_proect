@@ -1,0 +1,12 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Добавление новой статьи</h2>
+<hr />
+<form method="POST" enctype="multipart/form-data">
+    <!-- ВАЖНО: enctype для файлов -->
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Сохранить статью</button>
+</form>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>{{ title }}.</h2>
+
+{% if form != None %}
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post" class="form-horizontal">
+            {% csrf_token %}
+
+
+            {% for field in form %}
+            <div class="form-group">
+                <label class="col-md-4 control-label">{{ field.label }}</label>
+                <div class="col-md-8">
+                    {{ field }}
+                    {% if field.errors %}
+                    <span class="text-danger">{{ field.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="form-group">
+                <div class="col-md-offset-4 col-md-8">
+                    <input type="submit" value="Отправить отзыв" class="btn btn-primary" id="submit-btn" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% else %}
+
+<div class="alert alert-success">
+    <h3>Спасибо за ваш отзыв!</h3>
+    <p>Мы обязательно учтем ваше мнение.</p>
+</div>
+
+<h3>Ваши данные:</h3>
+<ul class="list-group">
+    <li class="list-group-item"><strong>Имя:</strong> {{ data.name }}</li>
+    {% if data.age %}
+    <li class="list-group-item"><strong>Возраст:</strong> {{ data.age }}</li>
+    {% endif %}
+
+
+    <li class="list-group-item">
+        <strong>Оценка сайта:</strong>
+        {% if data.rating == '5' %}Отлично
+        {% elif data.rating == '4' %}Хорошо
+        {% elif data.rating == '3' %}Нормально
+        {% elif data.rating == '2' %}Плохо
+        {% else %}Ужасно{% endif %}
+    </li>
+
+
+    <li class="list-group-item">
+        <strong>Любимый раздел:</strong>
+        {% if data.favorite_section == 'index' %}Главная страница
+        {% elif data.favorite_section == 'about' %}О нас
+        {% else %}Полезные ресурсы{% endif %}
+    </li>
+
+
+    {% if data.features %}
+    <li class="list-group-item">
+        <strong>Что улучшить:</strong>
+        {{ data.features|join:", " }}
+    </li>
+    {% endif %}
+
+    <li class="list-group-item"><strong>Ваш отзыв:</strong> {{ data.message }}</li>
+</ul>
+
+<br>
+<a href="{% url 'pool' %}" class="btn btn-default">Оставить еще один отзыв</a>
+{% endif %}
+
+{% endblock %}
+{% block scripts %}
+<script>
+
+    $(document).ready(function() {
+        
+        $('#submit-btn').mouseover(function() {
+            $(this).css('color', '#ff0000'); 
+        }).mouseout(function() {
+            $(this).css('color', ''); 
+        });
+
+        
+       
+        $('#id_name, #id_age, #id_message').focus(function() {
+            $(this).css('background-color', '#fff3cd'); 
+        }).blur(function() {
+            $(this).css('background-color', ''); 
+        });
+    });
+</script>
+{% endblock %}

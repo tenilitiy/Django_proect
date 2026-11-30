@@ -1,0 +1,71 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+<div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
+    <!-- Индикаторы -->
+    <ol class="carousel-indicators">
+        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#myCarousel" data-slide-to="1"></li>
+        <li data-target="#myCarousel" data-slide-to="2"></li>
+    </ol>
+
+    <!-- Слайды -->
+    <div class="carousel-inner" role="listbox">
+        <div class="item active">
+            <img src="{% static 'app/content/banner1.jpg' %}" alt="Первый слайд" class="img-responsive" style="width:100%;" />
+            <div class="carousel-caption">
+                <h3>Добро пожаловать в клуб «Дамка»</h3>
+                <p>Учитесь играть в русские шашки вместе с нами.</p>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{% static 'app/content/banner2.jpg' %}" alt="Второй слайд" class="img-responsive" style="width:100%;" />
+            <div class="carousel-caption">
+                <h3>Разборы партий</h3>
+                <p>Изучайте тактику и стратегию великих мастеров.</p>
+            </div>
+        </div>
+        <div class="item">
+            <img src="{% static 'app/content/banner3.jpg' %}" alt="Третий слайд" class="img-responsive" style="width:100%;" />
+            <div class="carousel-caption">
+                <h3>Турниры и новости</h3>
+                <p>Следите за жизнью клуба.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопки управления -->
+    <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+        <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+        <span class="sr-only">Предыдущий</span>
+    </a>
+    <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+        <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+        <span class="sr-only">Следующий</span>
+    </a>
+</div>
+<div class="jumbotron">
+    <h1>Дамка</h1>
+    <p class="lead">Клуб любителей русских шашек. Правила, полезные ресурсы и всё, что нужно, чтобы научиться играть.</p>
+    <p><a href="{% url 'links' %}" class="btn btn-primary btn-large">Полезные ресурсы &raquo;</a></p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>Игра для двоих</h2>
+        <p>Партию играют два игрока на доске 8×8. У каждого по 12 шашек, они ходят по диагонали, а шашки соперника берут, перепрыгивая через них.</p>
+        <p><a class="btn btn-default" href="{% url 'about' %}">О клубе &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>Дамка</h2>
+        <p>Шашка, дошедшая до последней линии доски, становится дамкой. Дамка ходит и бьёт по диагонали на любое расстояние, вперёд и назад.</p>
+        <p><a class="btn btn-default" href="{% url 'about' %}">О клубе &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>Полезные ресурсы</h2>
+        <p>Сайт Федерации шашек России, статья о русских шашках и онлайн-игра: всё в одном месте.</p>
+        <p><a class="btn btn-default" href="{% url 'links' %}">Перейти &raquo;</a></p>
+    </div>
+</div>
+
+{% endblock %}

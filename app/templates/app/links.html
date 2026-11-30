@@ -1,0 +1,36 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>{{ title }}.</h2>
+<h3>{{ message }}</h3>
+
+<div class="row">
+    <div class="col-md-4">
+        <p>
+            <a href="https://shashki.ru/" target="_blank">
+                <img src="{% static 'app/content/fshr.png' %}" alt="Федерация шашек России" class="resource-logo" />
+            </a>
+        </p>
+        <p>Федерация шашек России: новости, соревнования, правила.</p>
+    </div>
+    <div class="col-md-4">
+        <p>
+            <a href="https://ru.wikipedia.org/wiki/Шашки" target="_blank">
+                <img src="{% static 'app/content/wikipedia.png' %}" alt="Википедия" class="resource-logo" />
+            </a>
+        </p>
+        <p>Википедия: статья о шашках.</p>
+    </div>
+    <div class="col-md-4">
+        <p>
+            <a href="https://www.rustore.ru/catalog/app/ru.checkersplay.mobile" target="_blank">
+                <img src="{% static 'app/content/checkers_online.png' %}" alt="Шашки Онлайн" class="resource-logo" />
+            </a>
+        </p>
+        <p>«Шашки Онлайн»: игра в русские шашки через интернет.</p>
+    </div>
+</div>
+
+{% endblock %}
